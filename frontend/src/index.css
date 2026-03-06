@@ -1,0 +1,14 @@
+
+.bootstrap-root {
+  background-color: #242424; /* Your desired background color */
+  margin: 0; /* Removes default margin */
+  padding: 0; /* Removes default padding */
+  min-height: 100vh; /* Ensure it covers the full viewport height */
+  width: 100%; /* Ensure it covers the full width */
+  display: flex; /* Enable flexbox layout */
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+  overflow-y: auto;
+}
+
+

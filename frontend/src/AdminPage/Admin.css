@@ -1,0 +1,20 @@
+.admin-box {
+    background-color: #ffffff; /* Sets a dark background for admin boxes */
+    padding: 1rem; /* Adds padding inside the box for spacing */
+    border-radius: 0.5rem; /* Rounds the corners of the box */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Adds a subtle shadow around the box */
+    overflow-y: auto;
+  }
+  
+  .admin-update-container {
+    background-color: #ffffff; /* Sets a slightly lighter background for the update section */
+    padding: 1rem; /* Adds padding for spacing */
+    border-radius: 0.5rem; /* Rounds the corners */
+    -webkit-text-fill-color: black;
+    overflow-y: auto;
+  }
+
+  .container-fluid {
+    min-height: 100vh; /* Ensures the container covers the full viewport height */
+    background-color: #242424; /* Dark background for the entire admin page */
+}

@@ -1,0 +1,163 @@
+services:
+  reverse-proxy:
+    image: traefik:2.10
+    command:
+      - --api.insecure=true
+      - --providers.docker
+      - --accesslog=true
+      - --accesslog.filepath=/var/log/traefik/access.log
+      - --log.level=DEBUG
+      - --entrypoints.web.address=:80
+    ports:
+      - "81:80"
+      - "8085:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - traefik_logs:/var/log/traefik
+    networks:
+      - mynetwork
+   
+  usersservice:
+    image: usersservice
+    build:
+      context: ./energymgnt
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql_users:3306/users_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: toor
+    depends_on:
+      - mysql_users
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.usersservice.rule=Host(`usersservice.localhost`)"
+      - "traefik.http.services.usersservice.loadbalancer.server.port=8080"
+
+  devicesservice:
+    image: devicesservice
+    build:
+      context: ./energydevicemgnt
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql_devices:3306/devices_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: toor
+    depends_on:
+      - mysql_devices
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.devicesservice.rule=Host(`devicesservice.localhost`)"
+      - "traefik.http.services.devicesservice.loadbalancer.server.port=8081"
+
+  frontend:
+    image: fronted
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_USERS_BASE_URL: http://usersservice.localhost
+      VITE_API_DEVICES_BASE_URL: http://devicesservice.localhost
+      VITE_API_WEBSOCKET_URL: http://monitorservice.localhost:/ws
+    depends_on:
+      - usersservice
+      - devicesservice
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`frontend.localhost`)"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
+
+  rabbitmq:
+    image: rabbitmq:3.10.5-management
+    container_name: rabbitmq
+    ports:
+      - "15672:15672"  # Management UI
+      - "5672:5672"    # Messaging
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - mynetwork
+
+  mysql_users:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: toor
+      MYSQL_DATABASE: users_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./mysql/users:/var/lib/mysql
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=false"
+
+  mysql_devices:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: toor
+      MYSQL_DATABASE: devices_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./mysql/devices:/var/lib/mysql
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=false"
+
+  monitorservice:
+    image: monitorservice
+    build:
+      context: ./monitormicroservice
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://monitorsql:3306/monitor_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: toor
+    depends_on:
+      - monitorsql
+      - rabbitmq
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.monitorservice.rule=Host(`monitorservice.localhost`)"
+      - "traefik.http.services.monitorservice.loadbalancer.server.port=8082"
+
+  monitorsql:
+    image: mysql:8.0
+    container_name: monitorsql
+    environment:
+      MYSQL_ROOT_PASSWORD: toor
+      MYSQL_DATABASE: monitor_db
+    ports:
+      - "3309:3306"
+    volumes:
+      - ./mysql/monitors:/var/lib/mysql
+    networks:
+      - mynetwork
+  
+  chatmicroservice:
+    image: chatmicroservice
+    build:
+      context: ./chatmicroservice
+    depends_on:
+      - usersservice
+    networks:
+      - mynetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.chatmicroservice.rule=Host(`chatmicroservice.localhost`)"
+      - "traefik.http.services.chatmicroservice.loadbalancer.server.port=8083"
+
+volumes:
+  traefik_logs:
+
+networks:
+  mynetwork:
+    driver: bridge

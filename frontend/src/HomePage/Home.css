@@ -1,0 +1,45 @@
+/* Home.css */
+
+.home-container {
+    background: url('/Lighning.jpg') no-repeat center center; /* Use your background image */
+    background-size: cover; /* Ensure the background image covers the entire area */
+    height: 100vh; /* Full height of the viewport */
+    width: 100vw; /* Full width of the viewport */
+    display: flex; /* Enable flexbox */
+    flex-direction: column; /* Stack children vertically */
+    justify-content: center; /* Center children vertically */
+    align-items: center; /* Center children horizontally */
+    text-align: center; /* Center text */
+    margin: 0; /* Remove default margins */
+    padding: 0; /* Remove default padding */
+    position: absolute; /* Remove any additional constraints */
+    top: 0; /* Align with the top of the viewport */
+    left: 0; /* Align with the left of the viewport */
+  }
+  
+  .home-title {
+    color: white; /* Text color */
+    font-size: 3rem; /* Font size */
+    margin-bottom: 2rem; /* Space below the title */
+    -webkit-text-stroke: 1px black; /* Black outline effect */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Optional shadow for depth */
+  }
+  
+  .home-login-button {
+    background-color: gray;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto;
+    min-width: 200px;
+  }
+  
+  .home-login-button:hover {
+    background-color: yellow;
+    color: black;
+  }
+  

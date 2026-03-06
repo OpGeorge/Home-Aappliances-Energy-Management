@@ -1,0 +1,82 @@
+/* Additional styles for the login component */
+
+.login-body {
+  position: relative; /* Relative positioning for child elements */
+  height: 100vh; /* Full height of the viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Prevent overflow */
+  margin: 0; /* Reset margin */
+}
+
+.background-overlay {
+  position: fixed; /* Fixed positioning to cover entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  background-color: #242424; /* Light Navy Blue background */
+  z-index: 1; /* Send to back */
+}
+
+.login-form {
+  background-color: rgb(255, 255, 255); /* White background */
+  padding: 2rem;
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 0 15px 15px rgba(255, 255, 0, 0.5); /* Glowing yellow outline */
+  text-align: center;
+  position: relative; /* Make sure child elements stay within bounds */
+  z-index: 2; /* Bring it to the front */
+  color: black; /* Set text color to black */
+  
+  /* Adjust the width */
+  width: 90%; /* Set width to 90% of the viewport */
+  max-width: 400px; /* Set a max width to prevent it from getting too wide */
+}
+
+.login-input-group {
+  margin-bottom: 1.5rem;
+}
+
+.login-input {
+  padding: 0.6em 1.2em; /* Align with button styles */
+  width: 80%;
+  margin-top: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  color: black; /* Set input text color to black */
+  font-family: inherit; /* Use same font family */
+}
+
+.login-button {
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer;
+  background-color: red; /* Initial Red */
+  color: white; /* Button text color */
+  margin-bottom: 1rem;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: green; /* Change to Green on Hover */
+}
+
+.login-home-button {
+  background-color: transparent;
+  color: black; /* Set button text color to black */
+  border: 2px solid black;
+  padding: 0.5rem;
+  margin-top: 1rem; /* Space between buttons */
+  width: 25%;
+  font-size: 1rem;
+  border-radius: 5px;
+}
+
+.login-home-button:hover {
+  background-color: #5c5c5c;
+}
